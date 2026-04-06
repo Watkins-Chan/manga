@@ -1,0 +1,15 @@
+# MongoDB cho dev local — chạy: docker compose up -d
+# Sau đó giữ MONGO_URI=mongodb://127.0.0.1:27017/manga trong manga-crawler/.env
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - manga_mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: manga
+
+volumes:
+  manga_mongo_data:

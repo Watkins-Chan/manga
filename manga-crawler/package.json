@@ -1,0 +1,26 @@
+{
+  "name": "manga-crawler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "crawl": "tsx src/scripts/crawl.ts",
+    "crawl:one": "tsx src/scripts/crawl.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@manga/db": "file:../manga-db",
+    "axios": "^1.9.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^17.3.1",
+    "fs-extra": "^11.2.0",
+    "mongoose": "^9.3.3",
+    "p-limit": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

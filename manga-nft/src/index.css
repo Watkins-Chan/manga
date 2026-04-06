@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 12%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 15% 20% / 0.4;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 15% 18% / 0.8;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 217 91% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 25% / 0.5;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 220 15% 30% / 0.3;
+    --muted-foreground: 215 14% 70%;
+
+    --accent: 220 15% 30% / 0.4;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 80% / 0.15;
+    --input: 220 15% 25% / 0.4;
+    --ring: 217 91% 65%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 220 18% 15% / 0.6;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 217 91% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 25% / 0.5;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 220 15% 80% / 0.2;
+    --sidebar-ring: 217 91% 65%;
+
+    /* Glassmorphism tokens */
+    --glass-background: 220 15% 20% / 0.3;
+    --glass-border: 220 15% 100% / 0.18;
+    --glass-shadow: 220 30% 5% / 0.3;
+    --card-hover: 220 15% 25% / 0.5;
+    --card-border-hover: 220 15% 100% / 0.25;
+    --surface-elevated: 220 15% 18% / 0.6;
+    --success: 142 71% 50%;
+    --warning: 38 92% 55%;
+    --info: 199 89% 55%;
+    --gradient-start: 217 91% 65%;
+    --gradient-end: 271 91% 70%;
+    --gradient-warm-start: 25 95% 60%;
+    --gradient-warm-end: 340 82% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    text-wrap: balance;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  .accent-gradient {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+  }
+
+  .accent-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .warm-gradient {
+    background: linear-gradient(135deg, hsl(var(--gradient-warm-start)), hsl(var(--gradient-warm-end)));
+  }
+
+  .card-shadow-hover {
+    box-shadow: 0 0 0 1px hsl(var(--card-border-hover)), 0 8px 32px -8px hsl(var(--glass-shadow));
+  }
+
+  .metadata {
+    @apply text-xs font-medium uppercase tracking-widest text-muted-foreground;
+  }
+
+  .reading-progress {
+    background: linear-gradient(90deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    height: 3px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    transition: width 0.1s linear;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsla(var(--glass-background)) 0%,
+      hsl(var(--card-hover)) 50%,
+      hsla(var(--glass-background)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Glassmorphism effects */
+  .glass {
+    background: hsla(var(--glass-background));
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    background: hsla(var(--card));
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 0 8px 32px -8px hsl(var(--glass-shadow));
+  }
+
+  .glass-nav {
+    background: hsla(var(--sidebar-background));
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border-bottom: 1px solid hsl(var(--glass-border));
+  }
+
+  /* Sepia mode for reader */
+  .reader-sepia {
+    background: hsl(36 33% 92%);
+    color: hsl(36 33% 20%);
+  }
+
+  .reader-sepia img {
+    filter: sepia(0.15);
+  }
+
+  /* Tap zones for mobile reader */
+  .tap-zone-left,
+  .tap-zone-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 33%;
+    z-index: 10;
+    cursor: pointer;
+  }
+  .tap-zone-left { left: 0; }
+  .tap-zone-right { right: 0; }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

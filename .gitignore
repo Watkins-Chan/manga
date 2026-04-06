@@ -1,0 +1,7 @@
+node_modules
+.DS_Store
+*.log
+
+# Biến môi trường có thể chứa secret
+.env
+**/.env

@@ -1,0 +1,16 @@
+{
+  "name": "manga",
+  "private": true,
+  "description": "Monorepo: manga-db, manga-api, manga-crawler, manga-nft",
+  "scripts": {
+    "install:all": "npm install --prefix manga-db && npm install --prefix manga-api && npm install --prefix manga-crawler && npm install --prefix manga-nft",
+    "build:db": "npm run build --prefix manga-db",
+    "build:api": "npm run build --prefix manga-api",
+    "build:web": "npm run build --prefix manga-nft",
+    "build:all": "npm run build:db && npm run build:api && npm run build:web",
+    "typecheck:db": "npm run typecheck --prefix manga-db",
+    "typecheck:api": "npm run typecheck --prefix manga-api",
+    "typecheck:crawler": "npm run typecheck --prefix manga-crawler",
+    "typecheck:all": "npm run typecheck:db && npm run typecheck:api && npm run typecheck:crawler"
+  }
+}
